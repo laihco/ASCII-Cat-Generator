@@ -1,0 +1,57 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Cat Generator</title>
+    <style>
+      body { font-family: system-ui, sans-serif; padding: 20px; }
+      .row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+      select, button { font-size: 16px; padding: 8px 10px; }
+      pre {
+        margin-top: 16px;
+        padding: 16px;
+        background: #111;
+        color: #eee;
+        overflow-x: auto;
+        border-radius: 10px;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        line-height: 1.05;
+      }
+      .hint { opacity: 0.7; font-size: 13px; margin-top: 8px; }
+    </style>
+  </head>
+  <body>
+    <h2>Cat Generator</h2>
+
+    <form method="post" class="row">
+      <label>
+        Tone:
+        <select name="tone">
+          {% for t in tones %}
+            <option value="{{t}}" {% if t == tone %}selected{% endif %}>{{t}}</option>
+          {% endfor %}
+        </select>
+      </label>
+
+      <label>
+        Accessory:
+        <select name="accessory">
+          {% for a in accessories %}
+            <option value="{{a}}" {% if a == accessory %}selected{% endif %}>{{a}}</option>
+          {% endfor %}
+        </select>
+      </label>
+
+      <button type="submit" name="action" value="generate">Generate</button>
+      <button type="submit" name="action" value="reroll">Re-roll</button>
+    </form>
+
+    <div class="hint">
+      Tip: choose <b>random</b> for tone and/or accessory, then Re-roll.
+    </div>
+
+    {% if cat %}
+      <pre>{{ cat }}</pre>
+    {% endif %}
+  </body>
+</html>
